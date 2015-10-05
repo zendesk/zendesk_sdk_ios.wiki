@@ -8,7 +8,7 @@ Zendesk provides a number of ways to add additional information to tickets. This
 
 
 ### Ticket Fields
-One important prerequisite before adding ticket fields to requests created in the mobile SDKs is to make said ticket fields editable by end-users, as all of the Mobile SDKs interactions with Zendesk are done so from the perspective of an end user. If you do not do this the values set in the requests will be discarded. This can be done in Admin -> Ticket Fields (Under the Manage subheading) and clicking edit beside the relevant ticket field. From here you can make the field editable by end-users.
+One important prerequisite before adding ticket fields to requests created in the mobile SDKs is to **make said ticket fields editable** by end-users, as all of the Mobile SDKs interactions with Zendesk are done so from the perspective of an end user. If you do not do this the values set in the requests will be discarded. This can be done in Admin -> Ticket Fields (Under the Manage subheading) and clicking edit beside the relevant ticket field. From here you can make the field editable by end-users.
 
 ![Ticket fields admin pages](images/ticket_fields_admin.png)
 
