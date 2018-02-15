@@ -59,13 +59,29 @@ Tags are set by calling ```ZDKRequests configure:``` and setting the ```tags``` 
 ```
 
 #### Android
+Tags are set by providing a custom contact configuration when starting one of the SDK activities.  `ContactZendeskActivity`, `RequestActivity`, and `ViewArticleActivity` take a `ZendeskFeedbackConfiguration` parameter in their static starter methods, eg:
 ```java
-	ZendeskConfig.INSTANCE.setContactConfiguration(new ZendeskFeedbackConfiguration() {
- 		@Override
-  		public List<String> getTags() {
-    		return Arrays.asList("Example", "Android", "paid_user");
-  		}
-	});
+        ContactZendeskActivity.startActivity(context, new ZendeskFeedbackConfiguration() {
+            @Override
+            public List<String> getTags() {
+                return Arrays.asList("Example", "Android", "paid_user");
+            }
+            ...
+        });
+
+```
+
+`SupportActivity`'s `Builder` has a `withContactConfiguration` method:
+
+```java
+new SupportActivity.Builder()
+                .withContactConfiguration(new ZendeskFeedbackConfiguration() {
+                    @Override
+                    public List<String> getTags() {
+                        return Arrays.asList("Example", "Android", "paid_user");
+                    }
+                    ...
+                }).show(context);
 
 ```
 
@@ -84,19 +100,39 @@ Again this is set by calling ```ZDKRequests configure:``` and setting the ```add
 ```
 
 #### Android
+Again this is set by adding a custom contact configuration when starting one of the SDK activities.  `ContactZendeskActivity`, `RequestActivity`, and `ViewArticleActivity` take a `ZendeskFeedbackConfiguration` 
+parameter in their static starter methods, eg:
 ```java
-
-	ZendeskConfig.INSTANCE.setContactConfiguration(new ZendeskFeedbackConfiguration() {  
-  		@Override
-  		public String getAdditionalInfo() {
+        ContactZendeskActivity.startActivity(this, new ZendeskFeedbackConfiguration() {
+            @Override
+  	    public String getAdditionalInfo() {
     		return "This will be at the bottom of every ticket";
-  		}
-  
-  		@Override
-  		public String getRequestSubject() {
-    		return "Request Subject ";
-  		}
-	});
+  	    }
+
+            @Override
+            public String getRequestSubject() {
+                return "Request Subject";
+            }
+            ...
+        });
+```
+
+`SupportActivity`'s `Builder` has a `withContactConfiguration` method:
+
+```java
+new SupportActivity.Builder()
+                .withContactConfiguration(new ZendeskFeedbackConfiguration() {
+                     @Override
+  	             public String getAdditionalInfo() {
+    		         return "This will be at the bottom of every ticket";
+  	             }
+
+                     @Override
+                     public String getRequestSubject() {
+                         return "Request Subject";
+                     }
+                     ...
+                }).show(context);
 
 ```
 
